@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="UDAAN Stealth">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19191E"/>
+      <stop offset="55%" stop-color="#0E0E12"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="20%" y1="5%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#F5DC9B"/>
+      <stop offset="48%" stop-color="#D4AF5A"/>
+      <stop offset="100%" stop-color="#9A762F"/>
+    </linearGradient>
+    <linearGradient id="goldSub" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#C8A24E"/>
+      <stop offset="100%" stop-color="#7D5E24"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C777" stop-opacity="0.58"/>
+      <stop offset="50%" stop-color="#D4AF5A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+    <radialGradient id="topSheen" cx="50%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#D4AF5A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#D4AF5A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Obsidian squircle container -->
+  <rect x="4" y="4" width="120" height="120" rx="28" ry="28" fill="url(#bgGrad)"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" ry="28" fill="url(#topSheen)"/>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="27.5" ry="27.5" fill="none" stroke="url(#rimGrad)" stroke-width="2.2"/>
+  <!-- Outer precision compass arcs (clear of emblem tips) -->
+  <path d="M27 52 A39 39 0 0 1 42 29" fill="none" stroke="#D4AF5A" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round"/>
+  <path d="M86 29 A39 39 0 0 1 101 52" fill="none" stroke="#D4AF5A" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round"/>
+  <path d="M101 76 A39 39 0 0 1 86 99" fill="none" stroke="#D4AF5A" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round"/>
+  <path d="M42 99 A39 39 0 0 1 27 76" fill="none" stroke="#D4AF5A" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round"/>
+  <!-- Stealth Wing-Pin Emblem: ascending stealth chevron + downward locator vector -->
+  <path d="M64 25 L92 64 L77 64 L64 45 L51 64 L36 64 Z" fill="url(#goldGrad)"/>
+  <path d="M64 103 L43 68 L55 68 L64 83 L73 68 L85 68 Z" fill="url(#goldSub)"/>
+  <!-- Inner precision reticle diamond -->
+  <polygon points="64,55 73,66 64,77 55,66" fill="#0B0B0E" stroke="#F0D38E" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="64" cy="66" r="2.8" fill="#F5DC9B"/>
+</svg>

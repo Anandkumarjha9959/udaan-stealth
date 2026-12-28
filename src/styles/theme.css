@@ -1,0 +1,134 @@
+/* UDAAN Stealth — Design Tokens (Obsidian & Champagne Gold)
+ * Original visual system matching the UDAAN ecosystem.
+ * Zero external font/CDN imports (strict privacy & offline-first).
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Core obsidian & charcoal surfaces */
+  --bg-void: #070709;
+  --bg-base: #0c0c10;
+  --bg-charcoal: #121217;
+  --bg-surface: #17171e;
+
+  /* Glassmorphism translucent cards */
+  --glass-bg: rgba(20, 20, 26, 0.72);
+  --glass-bg-hover: rgba(26, 26, 34, 0.84);
+  --glass-bg-strong: rgba(16, 16, 21, 0.90);
+  --glass-blur: blur(18px) saturate(135%);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-gold: rgba(212, 175, 90, 0.36);
+  --border-gold-strong: rgba(232, 199, 119, 0.62);
+
+  /* Champagne gold accents (refined, restrained) */
+  --gold-bright: #f2d896;
+  --gold-main: #d4af5a;
+  --gold-deep: #9c7930;
+  --gold-soft: rgba(212, 175, 90, 0.12);
+  --gold-soft-hover: rgba(212, 175, 90, 0.20);
+
+  /* Typography */
+  --text-primary: #f4f2ec;
+  --text-secondary: #a8a6ad;
+  --text-muted: #706e78;
+  --text-on-gold: #0a0906;
+
+  /* Honest semantic status colors */
+  --status-ok: #55c58e;
+  --status-ok-bg: rgba(85, 197, 142, 0.12);
+  --status-ok-border: rgba(85, 197, 142, 0.32);
+
+  --status-warn: #e0b04e;
+  --status-warn-bg: rgba(224, 176, 78, 0.12);
+  --status-warn-border: rgba(224, 176, 78, 0.34);
+
+  --status-err: #df6b6b;
+  --status-err-bg: rgba(223, 107, 107, 0.12);
+  --status-err-border: rgba(223, 107, 107, 0.34);
+
+  --status-idle: #7e7d88;
+  --status-idle-bg: rgba(255, 255, 255, 0.05);
+  --status-idle-border: rgba(255, 255, 255, 0.10);
+
+  /* Fonts */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --ease: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Shadows */
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-popover: 0 14px 36px rgba(0, 0, 0, 0.68);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  background: var(--bg-void);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--gold-bright);
+  text-decoration: none;
+  transition: color var(--ease), opacity var(--ease);
+}
+
+a:hover {
+  color: #fae6b0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-main);
+  outline-offset: 2px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 90, 0.36);
+}

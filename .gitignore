@@ -1,0 +1,21 @@
+# Dependencies & local build artifacts
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.log
+
+# Local secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep docs/screenshots/ committed for README; ignore raw test scratch screenshots
+tests/e2e/screenshots/

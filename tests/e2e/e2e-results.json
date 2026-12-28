@@ -1,0 +1,157 @@
+[
+  {
+    "test": "Extension loads cleanly (MV3 service worker)",
+    "status": "PASS",
+    "detail": "ID=plfpneeffhmlibphjhfddjdjdednifhb"
+  },
+  {
+    "test": "Popup branding & Instagram @anand.qk link",
+    "status": "PASS",
+    "detail": "href=https://www.instagram.com/anand.qk/, target=_blank"
+  },
+  {
+    "test": "Invalid manual latitude rejected with clear error",
+    "status": "PASS",
+    "detail": "Latitude must be between -90 and 90."
+  },
+  {
+    "test": "Valid manual coordinates applied & displayed",
+    "status": "PASS",
+    "detail": "32.23960\u00b0 N, 77.18870\u00b0 E \u00b7 \u00b115m"
+  },
+  {
+    "test": "Interactive map click updates coordinates",
+    "status": "PASS",
+    "detail": "32.23960\u00b0 N, 77.18870\u00b0 E \u00b7 \u00b115m -> 32.24645\u00b0 N, 77.15900\u00b0 E \u00b7 \u00b115m"
+  },
+  {
+    "test": "Popup Geolocation ON toggle works",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "getCurrentPosition() returns spoofed Manali coords",
+    "status": "PASS",
+    "detail": "{\"lat\": 32.2396, \"lng\": 77.1887, \"acc\": 15, \"ts\": 1798442885862}"
+  },
+  {
+    "test": "Child iframe receives virtual geolocation",
+    "status": "PASS",
+    "detail": "{\"lat\": 32.2396, \"lng\": 77.1887}"
+  },
+  {
+    "test": "watchPosition() live-updates & clearWatch() cancels cleanly",
+    "status": "PASS",
+    "detail": "events=[{'lat': 32.2396, 'lng': 77.1887, 'acc': 15}, {'lat': 35.6762, 'lng': 139.6503, 'acc': 40}]"
+  },
+  {
+    "test": "clearWatch() stops further callbacks",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Multiple tabs & page reload keep virtual location",
+    "status": "PASS",
+    "detail": "{\"lat\": 32.2396, \"lng\": 77.1887}"
+  },
+  {
+    "test": "Dashboard Test Virtual Location verifies live tab",
+    "status": "PASS",
+    "detail": "Verified on 127.0.0.1: site received virtual coordinates (32.2396, 77.1887)."
+  },
+  {
+    "test": "Permission DENIED is respected (never fabricated)",
+    "status": "PASS",
+    "detail": "{\"ok\": false, \"code\": 1, \"message\": \"User denied Geolocation\"}"
+  },
+  {
+    "test": "Per-website exclusion restores real browser location",
+    "status": "PASS",
+    "detail": "{\"lat\": 19.076, \"lng\": 72.8777}"
+  },
+  {
+    "test": "Removing exclusion resumes virtual location",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Geolocation OFF restores real browser behavior",
+    "status": "PASS",
+    "detail": "{\"lat\": 19.076, \"lng\": 72.8777}"
+  },
+  {
+    "test": "WebRTC level BALANCED sets Chromium policy",
+    "status": "PASS",
+    "detail": "default_public_and_private_interfaces"
+  },
+  {
+    "test": "WebRTC level ENHANCED sets Chromium policy",
+    "status": "PASS",
+    "detail": "default_public_interface_only"
+  },
+  {
+    "test": "WebRTC level MAXIMUM sets Chromium policy",
+    "status": "PASS",
+    "detail": "disable_non_proxied_udp"
+  },
+  {
+    "test": "Test WebRTC Protection verifies live policy & ICE probe",
+    "status": "PASS",
+    "detail": "VERIFIED"
+  },
+  {
+    "test": "WebRTC OFF restores original browser policy",
+    "status": "PASS",
+    "detail": "default"
+  },
+  {
+    "test": "Changing WebRTC level clears stale verification badge",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Options Dashboard renders live state accurately",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Options favourite add & delete works",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Options exclusion add normalizes URL to domain",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "About tab contains all required branding & notices",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Live geocoding search ('Manali') & selection updates coords",
+    "status": "PASS",
+    "detail": "6 result(s) from Open-Meteo. -> Manali, Kullu, Himachal Pradesh, India"
+  },
+  {
+    "test": "Full browser restart persistence (geo, WebRTC, exclusions)",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Reset Settings restores defaults & WebRTC policy",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "WebRTC conflict detection catches other extension & refuses override",
+    "status": "PASS",
+    "detail": "Controlled by another extension (for example UDAAN Shield, a VPN, or another privacy exten"
+  },
+  {
+    "test": "Zero console/CSP/page errors",
+    "status": "PASS",
+    "detail": ""
+  }
+]

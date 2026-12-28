@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UDAAN Stealth</title>
+  <link rel="stylesheet" href="../styles/theme.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-shell">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../assets/logo.svg" alt="UDAAN Stealth logo" class="brand__logo" width="34" height="34">
+        <div class="brand__text">
+          <div class="brand__name">UDAAN <span>Stealth</span></div>
+          <div class="brand__tag">Your Location. Your Control.</div>
+        </div>
+      </div>
+      <div class="status-pill" id="overallStatusPill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="overallStatusText">Idle</span>
+      </div>
+    </header>
+
+    <!-- Dynamic Notice Banner (reload required, errors, feedback) -->
+    <div id="popupNotice" class="notice" role="status" aria-live="polite" hidden>
+      <span class="notice-icon" id="popupNoticeIcon"></span>
+      <div class="notice-body">
+        <span id="popupNoticeText"></span>
+        <button type="button" id="reloadTabBtn" class="notice-link hidden">Reload tab</button>
+      </div>
+    </div>
+
+    <!-- Geolocation Section -->
+    <section class="glass-card card" id="geoCard" aria-labelledby="geoHeading">
+      <div class="card__head">
+        <div class="card__title-group">
+          <span class="card__icon" id="geoIconSlot"></span>
+          <div>
+            <h2 class="card__title" id="geoHeading">Virtual Geolocation</h2>
+            <div class="card__sub" id="geoStateSub">Browser default location</div>
+          </div>
+        </div>
+        <div class="seg-switch" role="group" aria-label="Geolocation spoofing toggle">
+          <button type="button" class="seg-btn seg-btn--on" id="geoOnBtn" aria-pressed="false">ON</button>
+          <button type="button" class="seg-btn seg-btn--off is-selected" id="geoOffBtn" aria-pressed="true">OFF</button>
+        </div>
+      </div>
+
+      <!-- Location Search -->
+      <div class="search-wrap">
+        <div class="search-row">
+          <input
+            type="text"
+            id="searchInput"
+            class="input"
+            placeholder="Search city, landmark, or address..."
+            autocomplete="off"
+            aria-label="Search worldwide location"
+            aria-autocomplete="list"
+            aria-controls="searchResults"
+          >
+          <button type="button" id="searchBtn" class="btn btn--ghost-gold btn--sm" aria-label="Search location">
+            <span id="searchBtnIcon"></span>
+          </button>
+        </div>
+        <div id="searchResults" class="search-results" role="listbox" aria-label="Location suggestions" hidden></div>
+      </div>
+      <div id="searchStatus" class="helper-line" aria-live="polite"></div>
+
+      <!-- Interactive Map Preview -->
+      <div id="popupMap" class="popup-map"></div>
+
+      <!-- Selected location readout -->
+      <div class="loc-summary">
+        <div class="loc-summary__info">
+          <div class="loc-summary__label" id="selectedLabel">—</div>
+          <div class="loc-summary__coords mono" id="selectedCoords">—</div>
+        </div>
+        <div class="loc-summary__actions">
+          <button type="button" id="toggleManualBtn" class="btn btn--sm" aria-expanded="false" aria-controls="manualPanel">
+            Coords
+          </button>
+          <button type="button" id="favQuickBtn" class="icon-btn" title="Save to favourites" aria-label="Save current location to favourites"></button>
+        </div>
+      </div>
+
+      <!-- Expandable Manual Coordinates Panel -->
+      <form id="manualPanel" class="manual-panel hidden" novalidate>
+        <div class="manual-grid">
+          <label class="field">
+            <span>Latitude</span>
+            <input type="text" id="manualLat" class="input input--mono" inputmode="decimal" placeholder="32.2396">
+          </label>
+          <label class="field">
+            <span>Longitude</span>
+            <input type="text" id="manualLng" class="input input--mono" inputmode="decimal" placeholder="77.1887">
+          </label>
+          <label class="field field--acc">
+            <span>Acc (m)</span>
+            <input type="number" id="manualAcc" class="input input--mono" min="1" max="100000" step="1" placeholder="25">
+          </label>
+        </div>
+        <div class="manual-footer">
+          <span id="manualError" class="field-error" role="alert"></span>
+          <button type="submit" class="btn btn--gold btn--sm">Apply Coordinates</button>
+        </div>
+      </form>
+
+      <!-- Per-site quick exclusion row (shown only on http/https tabs) -->
+      <div id="siteRow" class="site-row hidden">
+        <span class="site-row__host" id="siteHostLabel">—</span>
+        <button type="button" id="siteExcludeBtn" class="btn btn--sm">Exclude site</button>
+      </div>
+    </section>
+
+    <!-- WebRTC Section -->
+    <section class="glass-card card" id="webrtcCard" aria-labelledby="webrtcHeading">
+      <div class="card__head">
+        <div class="card__title-group">
+          <span class="card__icon" id="webrtcIconSlot"></span>
+          <div>
+            <h2 class="card__title" id="webrtcHeading">WebRTC Protection</h2>
+            <div class="card__sub" id="webrtcStateSub">Default browser policy</div>
+          </div>
+        </div>
+        <div class="seg-switch" role="group" aria-label="WebRTC protection toggle">
+          <button type="button" class="seg-btn seg-btn--on" id="rtcOnBtn" aria-pressed="false">ON</button>
+          <button type="button" class="seg-btn seg-btn--off is-selected" id="rtcOffBtn" aria-pressed="true">OFF</button>
+        </div>
+      </div>
+
+      <div class="level-grid" role="radiogroup" aria-label="WebRTC privacy level">
+        <button type="button" class="level-btn level-btn--off" data-level="off" role="radio" aria-checked="true">OFF</button>
+        <button type="button" class="level-btn" data-level="balanced" role="radio" aria-checked="false">BALANCED</button>
+        <button type="button" class="level-btn" data-level="enhanced" role="radio" aria-checked="false">ENHANCED</button>
+        <button type="button" class="level-btn" data-level="maximum" role="radio" aria-checked="false">MAXIMUM</button>
+      </div>
+
+      <div class="helper-line" id="webrtcLevelDesc">Restores default browser WebRTC behavior.</div>
+
+      <div id="webrtcConflictBox" class="notice notice--warn" hidden>
+        <span class="notice-icon" id="conflictIconSlot"></span>
+        <span id="webrtcConflictText"></span>
+      </div>
+    </section>
+
+    <!-- Compact Verification & Master Controls -->
+    <section class="glass-card card card--compact" aria-label="Privacy checks and quick actions">
+      <div class="verify-grid">
+        <button type="button" id="testGeoBtn" class="btn btn--sm">Test Location</button>
+        <button type="button" id="testRtcBtn" class="btn btn--sm">Test WebRTC</button>
+      </div>
+      <div class="verify-readout" id="verifyReadout">
+        <span class="status-pill" id="geoVerifyPill">
+          <span class="status-dot"></span>
+          <span>Geo: <span id="geoVerifyText">Unverified</span></span>
+        </span>
+        <span class="status-pill" id="rtcVerifyPill">
+          <span class="status-dot"></span>
+          <span>RTC: <span id="rtcVerifyText">Unverified</span></span>
+        </span>
+      </div>
+      <div class="master-grid">
+        <button type="button" id="enableAllBtn" class="btn btn--gold btn--sm">Enable All</button>
+        <button type="button" id="disableAllBtn" class="btn btn--sm">Disable All</button>
+        <button type="button" id="openOptionsBtn" class="btn btn--ghost-gold btn--sm">Settings</button>
+      </div>
+    </section>
+
+    <!-- Developer Footer -->
+    <footer class="brand-footer">
+      <div class="brand-footer__dev">
+        <span>Developed by <strong>Anand Kumar Jha</strong></span>
+      </div>
+      <div class="footer-right">
+        <a
+          href="https://www.instagram.com/anand.qk/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ig-link"
+          id="footerIgLink"
+          title="Open @anand.qk on Instagram"
+        >
+          <span id="footerIgIcon"></span>
+          <span>@anand.qk</span>
+        </a>
+        <span class="version-tag">v1.0.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

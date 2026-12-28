@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Conflict Test Companion (Test Only)",
+  "version": "1.0.0",
+  "description": "Minimal test-only extension used solely to verify UDAAN Stealth detects controlled_by_other_extensions.",
+  "permissions": ["privacy"],
+  "background": {
+    "service_worker": "sw.js"
+  }
+}
